@@ -1,186 +1,239 @@
-[![CodeGuide](/codeguide-backdrop.svg)](https://codeguide.dev)
+# BikinPPT.ai
 
-# CodeGuide Starter Kit
+🤖 **AI-Powered Presentation Generator** - Transform your PDF documents into beautiful presentations with AI
 
-A modern web application starter template built with Next.js 15, featuring authentication, database integration, AI capabilities, and dark mode support.
+![BikinPPT.ai](https://img.shields.io/badge/BikinPPT.ai-AI%20Presentation-blue)
+![Next.js](https://img.shields.io/badge/Next.js-15-black)
+![TypeScript](https://img.shields.io/badge/TypeScript-blue)
+![Tailwind](https://img.shields.io/badge/Tailwind-06B6D4)
+![Clerk](https://img.shields.io/badge/Clerk-purple)
 
-## Tech Stack
+Upload PDF documents and let AI create stunning presentations in minutes. Export to PowerPoint or PDF.
 
-- **Framework:** [Next.js 15](https://nextjs.org/) (App Router)
-- **Language:** TypeScript
-- **Authentication:** [Clerk](https://clerk.com/)
-- **Database:** [Supabase](https://supabase.com/)
-- **Styling:** [Tailwind CSS v4](https://tailwindcss.com/)
-- **UI Components:** [shadcn/ui](https://ui.shadcn.com/)
-- **AI Integration:** [Vercel AI SDK](https://sdk.vercel.ai/)
-- **Theme System:** [next-themes](https://github.com/pacocoursey/next-themes)
+## ✨ Features
 
-## Prerequisites
+- 📄 **Smart PDF Processing** - Extract text with OCR fallback for image-based PDFs
+- 🤖 **AI Analysis** - Claude/GPT-powered content analysis and key point extraction
+- 🎨 **Beautiful HTML/CSS Slides** - Professional, responsive slide designs
+- 🎭 **Multiple Themes** - Choose from Modern, Corporate, Creative, Minimal, and Academic themes
+- 📱 **Fully Responsive** - Works perfectly on desktop, tablet, and mobile
+- 📊 **Export Options** - Download as PowerPoint (.pptx) or PDF
+- 🔐 **Secure Authentication** - User login with Clerk
+- 📚 **Presentation Library** - Save, organize, and manage all your presentations
+- 🌍 **Multi-language** - Support for Bahasa Indonesia and English
+- ⚡ **Real-time Progress** - Live generation status with step-by-step updates
 
-Before you begin, ensure you have the following:
+## 🚀 Quick Start
+
+### Prerequisites
+
 - Node.js 18+ installed
-- A [Clerk](https://clerk.com/) account for authentication
-- A [Supabase](https://supabase.com/) account for database
-- Optional: [OpenAI](https://platform.openai.com/) or [Anthropic](https://console.anthropic.com/) API key for AI features
-- Generated project documents from [CodeGuide](https://codeguide.dev/) for best development experience
+- [Clerk](https://clerk.com/) account for authentication
+- [Supabase](https://supabase.com/) account for database
+- [OpenAI](https://platform.openai.com/) or [Anthropic](https://console.anthropic.com/) API key for AI features
 
-## Getting Started
+### 1. Clone and Install
 
-1. **Clone the repository**
-   ```bash
-   git clone <repository-url>
-   cd codeguide-starter-kit
-   ```
+```bash
+git clone <repository-url>
+cd bikinppt-ai
+npm install
+```
 
-2. **Install dependencies**
-   ```bash
-   npm install
-   # or
-   yarn install
-   # or
-   pnpm install
-   ```
+### 2. Environment Setup
 
-3. **Environment Variables Setup**
-   - Copy the `.env.example` file to `.env.local`:
-     ```bash
-     cp .env.example .env.local
-     ```
-   - Fill in the environment variables in `.env.local` (see Configuration section below)
+```bash
+cp .env.example .env.local
+```
 
-4. **Start the development server**
-   ```bash
-   npm run dev
-   # or
-   yarn dev
-   # or
-   pnpm dev
-   ```
-
-5. **Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.**
-
-The homepage includes a setup dashboard with direct links to configure each service.
-
-## Configuration
-
-### Clerk Setup
-1. Go to [Clerk Dashboard](https://dashboard.clerk.com/)
-2. Create a new application
-3. Go to API Keys
-4. Copy the `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` and `CLERK_SECRET_KEY`
-
-### Supabase Setup
-1. Go to [Supabase Dashboard](https://supabase.com/dashboard)
-2. Create a new project
-3. Go to Authentication → Integrations → Add Clerk (for third-party auth)
-4. Go to Project Settings > API
-5. Copy the `Project URL` as `NEXT_PUBLIC_SUPABASE_URL`
-6. Copy the `anon` public key as `NEXT_PUBLIC_SUPABASE_ANON_KEY`
-
-### AI Integration Setup (Optional)
-1. Go to [OpenAI Platform](https://platform.openai.com/) or [Anthropic Console](https://console.anthropic.com/)
-2. Create an API key
-3. Add to your environment variables
-
-## Environment Variables
-
-Create a `.env.local` file in the root directory with the following variables:
-
+Fill in your API keys in `.env.local`:
 ```env
 # Clerk Authentication
-NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=your_publishable_key
-CLERK_SECRET_KEY=your_secret_key
+NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=pk_test_...
+CLERK_SECRET_KEY=sk_test_...
 
-# Supabase
-NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
-NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+# Supabase Database
+NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
 
-# AI Integration (Optional)
-OPENAI_API_KEY=your_openai_api_key
-ANTHROPIC_API_KEY=your_anthropic_api_key
+# AI Services (at least one required)
+OPENAI_API_KEY=sk-...
+ANTHROPIC_API_KEY=sk-ant-...
 ```
 
-## Features
+### 3. Database Setup
 
-- 🔐 Authentication with Clerk (middleware protection)
-- 🗄️ Supabase Database with third-party auth integration
-- 🤖 AI Chat Interface with OpenAI/Anthropic support
-- 🎨 40+ shadcn/ui components (New York style)
-- 🌙 Dark mode with system preference detection
-- 🎯 Built-in setup dashboard with service status
-- 🚀 App Router with Server Components
-- 🔒 Row Level Security examples with Clerk user IDs
-- 📱 Responsive design with TailwindCSS v4
-- 🎨 Custom fonts (Geist Sans, Geist Mono, Parkinsans)
+1. Go to your Supabase project
+2. Open the SQL Editor
+3. Run the migration: `supabase/migrations/001_initial_schema.sql`
 
-## Project Structure
+### 4. Start Development
+
+```bash
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) to see your app!
+
+## 🏗️ Tech Stack
+
+- **Framework:** [Next.js 15](https://nextjs.org/) (App Router)
+- **Language:** [TypeScript](https://www.typescriptlang.org/)
+- **Authentication:** [Clerk](https://clerk.com/)
+- **Database:** [Supabase](https://supabase.com/) with Row Level Security
+- **Styling:** [Tailwind CSS v4](https://tailwindcss.com/)
+- **UI Components:** [shadcn/ui](https://ui.shadcn.com/)
+- **AI Integration:** [Vercel AI SDK](https://sdk.vercel.ai/) with OpenAI & Anthropic
+- **PDF Processing:** pdf-parse, tesseract.js
+- **Export:** Puppeteer, PptxGenJS
+
+## 📋 How It Works
+
+1. **Upload PDF** - Users upload their PDF documents
+2. **Content Analysis** - AI extracts and analyzes the content
+3. **Slide Generation** - AI creates HTML/CSS slides with professional designs
+4. **Preview & Edit** - Users can preview and make adjustments
+5. **Export** - Download as PowerPoint or PDF
+
+## 🎯 Project Structure
 
 ```
-codeguide-starter-kit/
+bikinppt-ai/
 ├── src/
-│   ├── app/                    # Next.js app router pages
-│   │   ├── api/chat/          # AI chat API endpoint
-│   │   ├── globals.css        # Global styles with dark mode
-│   │   ├── layout.tsx         # Root layout with providers
-│   │   └── page.tsx           # Hero + setup dashboard
-│   ├── components/            # React components
-│   │   ├── ui/                # shadcn/ui components (40+)
-│   │   ├── chat.tsx           # AI chat interface
-│   │   ├── theme-provider.tsx # Theme context
-│   │   └── theme-toggle.tsx   # Dark mode toggle
-│   ├── lib/                   # Utility functions
-│   │   ├── supabase.ts        # Supabase client with Clerk auth
-│   │   ├── user.ts            # User utilities
-│   │   ├── utils.ts           # General utilities
-│   │   └── env-check.ts       # Environment validation
-│   └── middleware.ts          # Clerk route protection
+│   ├── app/                        # Next.js app router
+│   │   ├── api/
+│   │   │   ├── generate/           # Main generation API
+│   │   │   ├── download/           # Export endpoints
+│   │   │   ├── presentations/      # CRUD operations
+│   │   │   └── status/             # Job status tracking
+│   │   ├── page.tsx                # Main application page
+│   │   └── layout.tsx              # Root layout
+│   ├── components/
+│   │   ├── ui/                     # shadcn/ui components
+│   │   ├── presentation-generator.tsx
+│   │   ├── presentation-viewer.tsx
+│   │   └── presentation-list.tsx
+│   └── lib/
+│       ├── pdf.ts                  # PDF processing service
+│       ├── ai-service.ts           # AI integration
+│       ├── export-service.ts       # Export functionality
+│       ├── supabase-client.ts      # Database client
+│       ├── file-utils.ts           # File utilities
+│       ├── types.ts                # Type definitions
+│       └── constants.ts            # App constants
 ├── supabase/
-│   └── migrations/            # Database migrations with RLS examples
-├── CLAUDE.md                  # AI coding agent documentation
-├── SUPABASE_CLERK_SETUP.md   # Integration setup guide
-└── components.json            # shadcn/ui configuration
+│   └── migrations/
+│       └── 001_initial_schema.sql  # Database schema
+├── documentation/
+│   └── setup.md                    # Setup guide
+├── .env.example                    # Environment template
+└── README.md                       # This file
 ```
 
-## Database Integration
+## 🎨 Available Themes
 
-This starter includes modern Clerk + Supabase integration:
+- **Modern** - Clean, contemporary design with blue accents
+- **Corporate** - Professional gray palette for business presentations
+- **Creative** - Vibrant colors for artistic presentations
+- **Minimal** - Simple, elegant black and white design
+- **Academic** - Traditional scholarly theme with serif fonts
 
-- **Third-party auth** (not deprecated JWT templates)
-- **Row Level Security** policies using `auth.jwt() ->> 'sub'` for Clerk user IDs
-- **Example migrations** with various RLS patterns (user-owned, public/private, collaboration)
-- **Server-side client** with automatic Clerk token handling
+## 🔧 Configuration
 
-## AI Coding Agent Integration
+### Required Services
 
-This starter is optimized for AI coding agents:
+#### 1. Clerk Authentication
+1. Create account at [Clerk Dashboard](https://dashboard.clerk.com/)
+2. Create new application
+3. Copy Publishable Key and Secret Key to `.env.local`
 
-- **`CLAUDE.md`** - Comprehensive project context and patterns
-- **Setup guides** with detailed integration steps
-- **Example migrations** with RLS policy templates
-- **Clear file structure** and naming conventions
-- **TypeScript integration** with proper type definitions
+#### 2. Supabase Database
+1. Create project at [Supabase Dashboard](https://supabase.com/dashboard)
+2. Run the provided migration
+3. Copy URL and Anon Key to `.env.local`
 
-## Documentation Setup
+#### 3. AI Services (Choose at least one)
 
-To implement the generated documentation from CodeGuide:
+**OpenAI:**
+```
+OPENAI_API_KEY=sk-...
+```
 
-1. Create a `documentation` folder in the root directory:
-   ```bash
-   mkdir documentation
-   ```
+**Anthropic (Claude):**
+```
+ANTHROPIC_API_KEY=sk-ant-...
+```
 
-2. Place all generated markdown files from CodeGuide in this directory:
-   ```bash
-   # Example structure
-   documentation/
-   ├── project_requirements_document.md             
-   ├── app_flow_document.md
-   ├── frontend_guideline_document.md
-   └── backend_structure_document.md
-   ```
+## 🚀 Deployment
 
-3. These documentation files will be automatically tracked by git and can be used as a reference for your project's features and implementation details.
+### Vercel (Recommended)
 
-## Contributing
+1. Push code to GitHub
+2. Import repository in Vercel
+3. Add environment variables
+4. Deploy!
 
-Contributions are welcome! Please feel free to submit a Pull Request.
+### Docker
+
+```bash
+docker build -t bikinppt-ai .
+docker run -p 3000:3000 --env-file .env.local bikinppt-ai
+```
+
+## 🔒 Security Features
+
+- 🔐 User authentication with Clerk
+- 🛡️ Row Level Security (RLS) for data isolation
+- 📊 Rate limiting to prevent abuse
+- 🔍 File validation and size limits
+- 🚫 No sensitive data exposure to clients
+
+## 📊 Features in Detail
+
+### PDF Processing
+- Text extraction from native PDFs
+- OCR support for image-based PDFs
+- Automatic content type detection
+- File size and format validation
+
+### AI Analysis
+- Intelligent content summarization
+- Key point extraction
+- Structure suggestion
+- Multi-language support (Indonesian/English)
+
+### Export System
+- High-quality PowerPoint (.pptx) generation
+- PDF export with proper formatting
+- Theme-based styling preservation
+- Batch export capabilities
+
+## 🐛 Troubleshooting
+
+Common issues and solutions:
+
+1. **Authentication errors** - Check Clerk keys
+2. **Database connection** - Verify Supabase configuration
+3. **AI generation fails** - Check API keys and quotas
+4. **Export issues** - Ensure sufficient system resources
+
+For detailed troubleshooting, see [documentation/setup.md](documentation/setup.md)
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create feature branch
+3. Make your changes
+4. Add tests if applicable
+5. Submit a pull request
+
+## 📄 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## 🙏 Acknowledgments
+
+- [Clerk](https://clerk.com/) for authentication
+- [Supabase](https://supabase.com/) for database services
+- [Vercel](https://vercel.com/) for hosting and AI SDK
+- [shadcn/ui](https://ui.shadcn.com/) for beautiful components
